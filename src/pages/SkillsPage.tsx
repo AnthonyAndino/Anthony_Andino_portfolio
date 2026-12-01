@@ -624,10 +624,11 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onOpenQuery }) => {
     // Check system preference for reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Canvas Resize Handler
+    // Canvas Resize Handler (measure parent wrapper so intrinsic canvas buffer never stretches flex height)
     const handleResize = () => {
       if (!canvas || !containerRef.current) return;
-      const rect = canvas.getBoundingClientRect();
+      const targetEl = canvas.parentElement || canvas;
+      const rect = targetEl.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -638,12 +639,21 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onOpenQuery }) => {
 
     handleResize();
     window.addEventListener('resize', handleResize, { passive: true });
+    let resizeObs: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
+      resizeObs = new ResizeObserver(handleResize);
+      resizeObs.observe(canvas.parentElement);
+    }
 
     // Intersection Observer to pause rendering when offscreen
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const wasVisible = isVisible;
           isVisible = entry.isIntersecting;
+          if (isVisible && !wasVisible && !rafId) {
+            rafId = requestAnimationFrame(renderFrame);
+          }
         });
       },
       { threshold: 0.1 }
@@ -652,7 +662,11 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onOpenQuery }) => {
 
     // Visibility change handler
     const handleVisibility = () => {
+      const wasVisible = isVisible;
       isVisible = document.visibilityState === 'visible';
+      if (isVisible && !wasVisible && !rafId) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
@@ -1112,14 +1126,21 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onOpenQuery }) => {
         ctx.restore();
       }
 
-      rafId = requestAnimationFrame(renderFrame);
+      if (isVisible) {
+        rafId = requestAnimationFrame(renderFrame);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    if (isVisible) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
+      resizeObs?.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
       observer.disconnect();
     };
@@ -1323,7 +1344,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onOpenQuery }) => {
         ))}
       </div>
 
-      <div data-thread-content="1" className="section-content max-w-7xl mx-auto w-full flex-1 flex flex-col justify-between">
+      <div data-thread-content="1" className="section-content max-w-7xl mx-auto w-full flex-1 min-h-0 flex flex-col justify-between">
         {/* ========================================================================= */}
         {/* 1. Header with Title & Counter 03 / 06                                     */}
         {/* ========================================================================= */}
@@ -1353,7 +1374,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onOpenQuery }) => {
         {/* ========================================================================= */}
         {/* 2. Desktop 3D Interactive Sphere (≥ 1024px)                                */}
         {/* ========================================================================= */}
-        <div className="hidden lg:flex flex-1 items-center justify-center relative w-full my-auto overflow-hidden min-h-[460px]">
+        <div className="hidden lg:flex flex-1 min-h-0 items-center justify-center relative w-full my-auto overflow-hidden min-h-[420px]">
           {/* Main 3D Canvas */}
           <canvas
             ref={canvasRef}
@@ -1362,7 +1383,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onOpenQuery }) => {
             onPointerUp={handlePointerUp}
             data-cursor-text={hoveredNodeId ? tx('VER', 'VIEW') : tx('ARRASTRA', 'DRAG')}
             data-cursor-bg="#ff3e00"
-            className="w-full h-full block touch-none cursor-grab active:cursor-grabbing outline-none"
+            className="absolute inset-0 w-full h-full block touch-none cursor-grab active:cursor-grabbing outline-none"
           />
 
           {/* Accessible Tab-Focusable Buttons Positioned Over 3D Hubs (all 6 hubs, front and back) */}

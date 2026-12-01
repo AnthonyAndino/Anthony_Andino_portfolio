@@ -3,15 +3,12 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { usePortfolioData } from '../i18n/usePortfolioData';
 import { ScrollReveal } from './ScrollReveal';
 import { gmailComposeUrl } from '../utils/contactLinks';
+import { SIGNATURE_PATH } from './IntroSignature';
 
 interface ContactSectionProps {
   onOpenContact: () => void;
   onScrollToHome: () => void;
 }
-
-// ─── SVG Signature path (reused from IntroSignature) ───
-const SIGNATURE_PATH =
-  'M 30 110 C 45 40, 65 20, 80 20 C 95 20, 105 85, 115 110 M 55 75 C 75 72, 105 70, 125 72 M 130 100 C 135 85, 142 80, 150 95 C 158 108, 165 85, 175 105 M 180 82 C 185 75, 195 72, 202 85 C 205 98, 208 108, 215 108 M 220 65 C 220 85, 222 108, 225 108 M 215 80 C 225 78, 235 78, 240 78 M 245 80 C 248 105, 252 115, 258 100 C 262 90, 268 85, 275 88 C 280 92, 280 115, 280 120 M 310 110 C 325 35, 345 20, 360 20 C 375 20, 385 85, 395 110 M 335 75 C 355 72, 385 70, 405 72 M 410 88 C 418 80, 428 85, 432 98 C 435 108, 442 85, 450 105 M 455 70 C 458 85, 460 105, 465 108 M 470 85 C 475 78, 485 78, 490 92 C 492 105, 498 108, 505 105';
 
 // ─── Icons ───
 const LinkedInIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -327,8 +324,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact, o
                       );
                     })}
                     <a
-                      href="/Anthony-Andino-CV.pdf"
-                      download="Anthony-Andino-CV.pdf"
+                      href={tx('/CV_Anthony_Andino_AD.pdf', '/CV_Anthony_Andino_AD_EN.pdf')}
+                      download={tx('CV_Anthony_Andino_AD.pdf', 'CV_Anthony_Andino_AD_EN.pdf')}
                       aria-label={tx('Descargar CV de Anthony Andino (PDF, se abre en una pestaña nueva)', "Download Anthony Andino's CV (PDF, opens in a new tab)")}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-xs font-mono text-white/80 hover:text-white hover:border-white/30 transition-all"
                     >

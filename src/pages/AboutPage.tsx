@@ -135,11 +135,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuery }) => {
             >
               {!photoError ? (
                 <img
-                  src="/about/profilepic.jfif"
+                  src="/about/8154c55b-125f-4bc5-a774-c7ef1ffe1beb.jpeg"
                   alt={tx('Foto de Anthony Andino', 'Photo of Anthony Andino')}
+                  width={270}
+                  height={270}
                   onError={() => setPhotoError(true)}
-                  className="w-full h-full object-cover rounded-xl select-none"
+                  className="w-full h-full object-cover object-top rounded-xl select-none"
                   loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 /* Fallback: Monograma "AA" en un marco con la misma forma */

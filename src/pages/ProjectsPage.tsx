@@ -469,7 +469,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenQuery }) => {
                           <img
                             src={activeProject.images![selectedImageIndex]?.src}
                             alt={activeProject.images![selectedImageIndex]?.alt}
+                            width={960}
+                            height={600}
                             loading="lazy"
+                            decoding="async"
                             className={`w-full h-full object-contain p-1 sm:p-2 transition-opacity duration-200 ${
                               isImageFading ? 'opacity-0' : 'opacity-100'
                             }`}
@@ -515,7 +518,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenQuery }) => {
                                 <img
                                   src={img.src}
                                   alt=""
+                                  width={64}
+                                  height={48}
                                   loading="lazy"
+                                  decoding="async"
                                   className="w-full h-full object-cover"
                                 />
                               </button>
@@ -706,6 +712,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenQuery }) => {
             <img
               src={activeProject.images[lightboxIndex]?.src}
               alt={activeProject.images[lightboxIndex]?.alt}
+              width={1280}
+              height={800}
+              loading="lazy"
+              decoding="async"
               className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />

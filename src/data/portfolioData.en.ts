@@ -100,43 +100,43 @@ export const PORTFOLIO_DB: DatabaseTables = {
 
   certificaciones: [
     {
-      id: 1,
-      nombre: "Python 101 for Data Science",
-      titulo: "Python 101 for Data Science",
-      emisor: "CognitiveClass.ai (IBM)",
-      entidad: "CognitiveClass.ai (IBM)",
-      fecha: "July 2026",
-      categoria: "Data Science",
+      id: 7,
+      nombre: "Google Data Analytics",
+      titulo: "Google Data Analytics Professional Certificate",
+      emisor: "Google (Coursera)",
+      entidad: "Google (Coursera)",
+      fecha: "November 2026",
+      categoria: "Data Analytics",
       icono: "01",
-      imagen: "/certifications/datascience.png",
-      urlVerificacion: "https://www.credly.com/badges/c71df3f7-af01-4c32-84de-ee0cc1f70886/public_url",
-      descripcion: "Certification in Python syntax, data structures, file handling, and analytical libraries."
+      imagen: "/certifications/google data analyst.png",
+      urlVerificacion: "https://www.credly.com/badges/4c55cd8a-a02c-4b97-875e-2155ae8eabd5/public_url",
+      descripcion: "9-course Professional Certificate covering data preparation, cleaning, analysis, and visualization using spreadsheets, SQL, Tableau, and Python."
     },
     {
-      id: 2,
-      nombre: "Introduction to Cybersecurity",
-      titulo: "Introduction to Cybersecurity",
+      id: 6,
+      nombre: "Endpoint Security",
+      titulo: "Endpoint Security",
       emisor: "Cisco Networking Academy",
       entidad: "Cisco Networking Academy",
-      fecha: "September 2026",
+      fecha: "November 2026",
       categoria: "Ciberseguridad",
       icono: "02",
-      imagen: "/certifications/Introduction_to_Cybersecurity_certificate_Anthony_Andino.png",
-      urlVerificacion: "https://www.credly.com/badges/7bb0e1d0-f656-4cbc-ba9d-e5ec00ec975c/public_url",
-      descripcion: "Fundamentals of cybersecurity, critical infrastructure defense, and data confidentiality and integrity."
+      imagen: "/certifications/endpoint_security.webp",
+      urlVerificacion: "https://www.credly.com/badges/40e310cb-38f4-4100-adc8-8fb83fdde7f3/public_url",
+      descripcion: "Cisco Networking Academy course on endpoint security."
     },
     {
-      id: 3,
-      nombre: "Introduction to Linux (LFS101)",
-      titulo: "Introduction to Linux (LFS101)",
-      emisor: "The Linux Foundation",
-      entidad: "The Linux Foundation",
-      fecha: "September 2026",
-      categoria: "Cloud & Linux",
+      id: 5,
+      nombre: "Network Devices and Initial Configuration",
+      titulo: "Network Devices and Initial Configuration",
+      emisor: "Cisco Networking Academy",
+      entidad: "Cisco Networking Academy",
+      fecha: "October 2026",
+      categoria: "Networking",
       icono: "03",
-      imagen: "/certifications/introductiontolinux.png",
-      urlVerificacion: "https://www.credly.com/badges/fa3030b1-b12e-42fc-9682-d959e73d85b1/public_url",
-      descripcion: "Basic administration in Linux environments, CLI commands, filesystem architecture, and processes."
+      imagen: "/certifications/networking_devices.webp",
+      urlVerificacion: "https://www.credly.com/badges/3dcad799-1d4c-44e6-a156-b3cc142ddb58/public_url",
+      descripcion: "Initial setup and hardening of Cisco switches and routers, interfaces, and console passwords."
     },
     {
       id: 4,
@@ -147,35 +147,48 @@ export const PORTFOLIO_DB: DatabaseTables = {
       fecha: "October 2026",
       categoria: "Networking",
       icono: "04",
-      imagen: "/certifications/networkingbasics.png",
+      imagen: "/certifications/networkingbasics.webp",
       urlVerificacion: "https://www.credly.com/badges/5d11ec98-cc28-4a71-bb32-2e14f854cc8e/public_url",
       descripcion: "OSI and TCP/IP models, communication protocols, IPv4/IPv6 addressing, and basic switching."
     },
     {
-      id: 5,
-      nombre: "Network Devices and Initial Configuration",
-      titulo: "Network Devices and Initial Configuration",
-      emisor: "Cisco Networking Academy",
-      entidad: "Cisco Networking Academy",
-      fecha: "October 2026",
-      categoria: "Networking",
+      id: 3,
+      nombre: "Introduction to Linux (LFS101)",
+      titulo: "Introduction to Linux (LFS101)",
+      emisor: "The Linux Foundation",
+      entidad: "The Linux Foundation",
+      fecha: "September 2026",
+      categoria: "Cloud & Linux",
       icono: "05",
-      imagen: "/certifications/networking_devices.png",
-      urlVerificacion: "https://www.credly.com/badges/3dcad799-1d4c-44e6-a156-b3cc142ddb58/public_url",
-      descripcion: "Initial setup and hardening of Cisco switches and routers, interfaces, and console passwords."
+      imagen: "/certifications/introductiontolinux.webp",
+      urlVerificacion: "https://www.credly.com/badges/fa3030b1-b12e-42fc-9682-d959e73d85b1/public_url",
+      descripcion: "Basic administration in Linux environments, CLI commands, filesystem architecture, and processes."
     },
     {
-      id: 6,
-      nombre: "Endpoint Security",
-      titulo: "Endpoint Security",
+      id: 2,
+      nombre: "Introduction to Cybersecurity",
+      titulo: "Introduction to Cybersecurity",
       emisor: "Cisco Networking Academy",
       entidad: "Cisco Networking Academy",
-      fecha: "November 2026",
+      fecha: "September 2026",
       categoria: "Ciberseguridad",
       icono: "06",
-      imagen: "/certifications/endpoint_security.png",
-      urlVerificacion: "https://www.credly.com/badges/40e310cb-38f4-4100-adc8-8fb83fdde7f3/public_url",
-      descripcion: "Cisco Networking Academy course on endpoint security."
+      imagen: "/certifications/Introduction_to_Cybersecurity_certificate_Anthony_Andino.webp",
+      urlVerificacion: "https://www.credly.com/badges/7bb0e1d0-f656-4cbc-ba9d-e5ec00ec975c/public_url",
+      descripcion: "Fundamentals of cybersecurity, critical infrastructure defense, and data confidentiality and integrity."
+    },
+    {
+      id: 1,
+      nombre: "Python 101 for Data Science",
+      titulo: "Python 101 for Data Science",
+      emisor: "CognitiveClass.ai (IBM)",
+      entidad: "CognitiveClass.ai (IBM)",
+      fecha: "July 2026",
+      categoria: "Data Science",
+      icono: "07",
+      imagen: "/certifications/datascience.webp",
+      urlVerificacion: "https://www.credly.com/badges/c71df3f7-af01-4c32-84de-ee0cc1f70886/public_url",
+      descripcion: "Certification in Python syntax, data structures, file handling, and analytical libraries."
     }
   ],
 
@@ -491,7 +504,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     featured: false,
     images: [
       {
-        src: "/projects/rhmanager.png",
+        src: "/projects/rhmanager.webp",
         alt: "RH Manager dashboard with employee, attendance, and payroll metrics",
         caption: "RH Manager overview dashboard"
       }
@@ -521,7 +534,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     featured: false,
     images: [
       {
-        src: "/projects/daymark.gif",
+        src: "/projects/daymark.webp",
         alt: "Interactive demo of DayMark with daily habit tracking and streaks",
         caption: "DayMark view"
       }
@@ -545,7 +558,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     featured: false,
     images: [
       {
-        src: "/projects/Networking Labs.png",
+        src: "/projects/Networking Labs.webp",
         alt: "Network topology and diagrams from the hands-on switching and routing labs",
         caption: "Topology and network diagram of the labs"
       }
@@ -572,7 +585,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     featured: false,
     images: [
       {
-        src: "/projects/smart_theme_switch.gif",
+        src: "/projects/smart_theme_switch.webp",
         alt: "Animated demo of the Smart Theme Switcher extension changing themes in VS Code",
         caption: "Theme switching view in VS Code"
       }

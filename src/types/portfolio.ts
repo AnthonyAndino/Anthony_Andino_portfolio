@@ -43,7 +43,7 @@ export interface Certification {
   entidad?: string;
   fecha: string;
   credencial_id?: string;
-  categoria: 'Data Science' | 'Cloud & Linux' | 'Networking' | 'Ciberseguridad';
+  categoria: 'Data Analytics' | 'Data Science' | 'Cloud & Linux' | 'Networking' | 'Ciberseguridad';
   icono: string;
   imagen?: string;
   urlVerificacion?: string;

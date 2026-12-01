@@ -5,6 +5,7 @@ import { usePortfolioData } from '../i18n/usePortfolioData';
 interface HomePageProps {
   onScrollToSection: (sectionId: string) => void;
   onOpenQuery: (query: string) => void;
+  introDone?: boolean;
 }
 
 const GLITCH_POOL = ['#', 'N', 'U', 'L', 'L', 'R', 'E', 'F', '!', '%', '0', 'x', '1', '9', 'a', 'N', '?', '$'];
@@ -12,13 +13,16 @@ const GLITCH_POOL = ['#', 'N', 'U', 'L', 'L', 'R', 'E', 'F', '!', '%', '0', 'x',
 interface DataCleaningTextProps {
   targetText: string;
   isInitial?: boolean;
+  active?: boolean;
 }
 
-const DataCleaningText: React.FC<DataCleaningTextProps> = ({ targetText, isInitial = false }) => {
+const DataCleaningText: React.FC<DataCleaningTextProps> = ({ targetText, isInitial = false, active = true }) => {
   const [displayText, setDisplayText] = useState<string>(targetText);
   const [isCleaned, setIsCleaned] = useState<boolean>(false);
 
   useEffect(() => {
+    if (!active) return;
+
     // Respect prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
@@ -76,7 +80,7 @@ const DataCleaningText: React.FC<DataCleaningTextProps> = ({ targetText, isIniti
       clearTimeout(timer);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [targetText, isInitial]);
+  }, [targetText, isInitial, active]);
 
   return (
     <span
@@ -168,6 +172,7 @@ HeroBackgroundChart.displayName = 'HeroBackgroundChart';
 
 export const HomePage: React.FC<HomePageProps> = ({
   onScrollToSection,
+  introDone = true,
 }) => {
   const { t } = useLanguage();
   const { HOME_HERO_DATA } = usePortfolioData();
@@ -204,8 +209,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     return () => clearTimeout(timer);
   }, []);
 
-  // Phrase rotation loop: always changes every 4 seconds continuously
+  // Phrase rotation loop: always changes every 4 seconds continuously (starts after intro)
   useEffect(() => {
+    if (!introDone) return;
     const intervalTimer = setInterval(() => {
       // Step 1: Exit phase (rows translate up & fade out, staggered)
       setTransitionStage('exiting');
@@ -225,10 +231,11 @@ export const HomePage: React.FC<HomePageProps> = ({
     }, 4000);
 
     return () => clearInterval(intervalTimer);
-  }, []);
+  }, [introDone, HOME_HERO_DATA.phrases.length]);
 
   // Parallax physics loop with Inertia (Lerp)
   useEffect(() => {
+    if (!introDone) return;
     // Disable on touch screens and if user prefers reduced motion
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -344,7 +351,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       document.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [introDone]);
 
   // Compute staggered classes for exiting, entering, and visible stages
   const getRowTransitionClass = (delayMs: number) => {
@@ -451,6 +458,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <DataCleaningText
                       targetText={currentPhrase.line2}
                       isInitial={phraseIndex === 0}
+                      active={introDone}
                     />
                   </div>
                 </div>

@@ -22,6 +22,15 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
   const isPointerDown = useRef<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const modalCloseBtnRef = useRef<HTMLButtonElement>(null);
+  const listItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Auto-scroll active cert into view in the list
+  useEffect(() => {
+    const el = listItemRefs.current[activeIndex];
+    if (el) {
+      el.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  }, [activeIndex, reducedMotion]);
 
   // Detect prefers-reduced-motion
   useEffect(() => {
@@ -145,7 +154,7 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
           </div>
 
           {/* Lista de certificaciones con formato idéntico a la referencia */}
-          <div className="flex-1 flex flex-col justify-evenly py-1 min-h-0">
+          <div className="flex-1 flex flex-col justify-start py-1 min-h-0 overflow-y-auto scrollbar-thin">
             {certs.map((cert, index) => {
               const isActive = index === activeIndex;
               // Extraer año de cert.fecha (ej: "Julio 2026" -> "2026")
@@ -154,6 +163,7 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
               return (
                 <div
                   key={cert.id}
+                  ref={(el) => { listItemRefs.current[index] = el; }}
                   role="button"
                   tabIndex={0}
                   onClick={() => setActiveIndex(index)}
@@ -333,8 +343,11 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
                     <img
                       src={cert.imagen}
                       alt={`Certificado ${cert.nombre}`}
+                      width={400}
+                      height={260}
                       className="w-full h-full object-cover select-none transition-transform duration-200 group-hover:scale-[1.03]"
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-[#15161a] rounded-[6px]">
@@ -492,6 +505,8 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
                   <img
                     src={cert.imagen}
                     alt={`Certificado ${cert.nombre}`}
+                    width={400}
+                    height={250}
                     style={
                       cert.rotate
                         ? {
@@ -503,6 +518,7 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
                     }
                     className="max-w-full max-h-full object-contain select-none"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#15161a] rounded-[6px]">
@@ -607,6 +623,10 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
                 <img
                   src={expandedCert.imagen}
                   alt={`Certificado ${expandedCert.nombre}`}
+                  width={900}
+                  height={620}
+                  loading="lazy"
+                  decoding="async"
                   className="max-w-full max-h-full object-contain select-none"
                 />
               ) : (
