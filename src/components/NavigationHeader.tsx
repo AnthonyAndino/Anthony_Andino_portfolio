@@ -183,7 +183,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={t('nav.dialogLabel')}
-        className={`fixed inset-0 z-40 bg-[#f4f1ea] text-[#141517] flex flex-col justify-between pt-16 sm:pt-20 pb-8 px-6 sm:px-12 lg:px-20 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] select-none ${
+        className={`fixed inset-0 z-40 bg-[#f4f1ea] text-[#141517] flex flex-col justify-between pt-16 sm:pt-20 pb-8 px-6 sm:px-12 lg:px-20 transition-[transform,opacity] duration-[250ms] ease-out will-change-[transform,opacity] select-none ${
           isOpen
             ? 'opacity-100 pointer-events-auto translate-y-0'
             : 'opacity-0 pointer-events-none -translate-y-4'

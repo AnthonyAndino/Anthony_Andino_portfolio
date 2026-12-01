@@ -238,8 +238,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact, o
                 {tx('06 / CONTACTO', '06 / CONTACT')}
               </span>
               <h2 className="font-display font-light text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white tracking-tight">
-                Get in{' '}
-                <span className="font-serif italic font-normal text-[#ff3e00]">touch.</span>
+                {tx('Ponte en', 'Get in')}{' '}
+                <span className="font-serif italic font-normal text-[#ff3e00]">{tx('contacto.', 'touch.')}</span>
               </h2>
             </div>
           </ScrollReveal>

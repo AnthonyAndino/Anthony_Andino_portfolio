@@ -23,11 +23,10 @@ import {
  */
 
 const THREAD_COLOR = '#ff3e00';
-const SAMPLES_PER_SECTION = 36;
-const THREAD_INTRO_MS = 1900;
+const SAMPLES_PER_SECTION = 60;
+const THREAD_INTRO_MS = 1800;
 const THREAD_RESTORE_MIN_MS = 900;
 const THREAD_RESTORE_MAX_MS = 1800;
-const HOME_ENTRY_WAIT_MS = 350;
 
 const CONTACT_FIGURE = {
   widthPct: 0.76,
@@ -705,6 +704,17 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
   const [viewportWidth, setViewportWidth] = useState(0);
   const [originPoint, setOriginPoint] = useState<Point | null>(null);
   const [debugData, setDebugData] = useState<{ name: string; point: Point; tangent?: Vec2 }[]>([]);
+  const [canBuild, setCanBuild] = useState(introDone);
+
+  useEffect(() => {
+    if (introDone) {
+      setCanBuild(true);
+      return;
+    }
+    // Wait until the 2.1s intro signature stroke finishes before assembling the thread in the background
+    const timer = window.setTimeout(() => setCanBuild(true), 2250);
+    return () => window.clearTimeout(timer);
+  }, [introDone]);
 
   const isDebugRef = useRef(false);
   const mainPathRef = useRef<SVGPathElement | null>(null);
@@ -717,7 +727,6 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
   const contactDrawRafRef = useRef(0);
   const displayLengthRef = useRef<number | null>(null);
   const introFactorRef = useRef(0);
-  const introStartTimeRef = useRef(0);
   const introAnimRafRef = useRef(0);
   const restoreFactorRef = useRef<number | null>(null);
   const restoreAnimRafRef = useRef(0);
@@ -927,9 +936,10 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
 
   useEffect(() => {
     let debounceTimer = 0;
-    let settleTimer = 0;
-    let idleId = 0;
     let cancelled = false;
+
+    let lastObsW = document.documentElement.clientWidth;
+    let lastObsH = document.body.scrollHeight;
 
     const scheduleDebouncedRebuild = () => {
       window.clearTimeout(debounceTimer);
@@ -940,29 +950,13 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
 
     const handleSectionMounted = () => {
       scheduleDebouncedRebuild();
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        if (!cancelled) rebuild();
-      }, 750);
     };
 
-    if (!introDone) return;
-
-    // Defer initial thread assembly until after first paint / idle so Home FCP/LCP are never blocked
-    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-    const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    if (!canBuild) return;
 
     const startInitialBuild = () => {
       if (cancelled) return;
-      if (typeof ric === 'function') {
-        idleId = ric(() => {
-          if (!cancelled) rebuild();
-        }, { timeout: 300 });
-      } else {
-        debounceTimer = window.setTimeout(() => {
-          if (!cancelled) rebuild();
-        }, 16);
-      }
+      rebuild();
     };
 
     const rafInit = requestAnimationFrame(startInitialBuild);
@@ -981,7 +975,16 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
 
     let resizeObs: ResizeObserver | null = null;
     try {
-      resizeObs = new ResizeObserver(scheduleDebouncedRebuild);
+      resizeObs = new ResizeObserver(() => {
+        if (document.body.classList.contains('work-modal-open')) return;
+        const w = document.documentElement.clientWidth;
+        const h = document.body.scrollHeight;
+        // Ignore tiny (<8px) scrollbar-width toggles when modals open/close
+        if (Math.abs(w - lastObsW) < 8 && Math.abs(h - lastObsH) < 8) return;
+        lastObsW = w;
+        lastObsH = h;
+        scheduleDebouncedRebuild();
+      });
       resizeObs.observe(document.body);
     } catch {
       /* observer fallback */
@@ -991,14 +994,12 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
       cancelled = true;
       cancelAnimationFrame(rafInit);
       window.clearTimeout(debounceTimer);
-      window.clearTimeout(settleTimer);
-      if (idleId && typeof cic === 'function') cic(idleId);
       window.removeEventListener('resize', scheduleDebouncedRebuild);
       window.removeEventListener('load', scheduleDebouncedRebuild);
       window.removeEventListener('thread:section-mounted', handleSectionMounted);
       resizeObs?.disconnect();
     };
-  }, [rebuild, introDone]);
+  }, [rebuild, canBuild]);
 
   // Unified Path measurement & monotonic lookup table (built in idle/rAF without blocking paint)
   useLayoutEffect(() => {
@@ -1160,25 +1161,22 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
       return;
     }
 
-    introStartTimeRef.current = 0;
-    let waitStart = 0;
+    let prevNow = 0;
+    let accumElapsed = 0;
 
     const tick = (now: number) => {
       if (homeArcLengthRef.current <= 0) {
         introAnimRafRef.current = requestAnimationFrame(tick);
         return;
       }
-      if (!waitStart) waitStart = now;
-      if (now - waitStart < HOME_ENTRY_WAIT_MS) {
-        introAnimRafRef.current = requestAnimationFrame(tick);
-        return;
+      if (prevNow) {
+        // Cap per-frame delta so a slow frame never teleports the thread through half the figure
+        accumElapsed += Math.min(40, Math.max(0, now - prevNow));
       }
-      if (!introStartTimeRef.current) introStartTimeRef.current = now;
-      const elapsed = now - introStartTimeRef.current;
-      const t = Math.min(1, elapsed / THREAD_INTRO_MS);
-      // Smooth ease-in-out so the thread starts gently from the origin dot without jumping
-      introFactorRef.current =
-        t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      prevNow = now;
+      const t = Math.min(1, accumElapsed / THREAD_INTRO_MS);
+      // Quadratic ease-out: visible motion from frame 1 without harsh cubic jump
+      introFactorRef.current = 1 - Math.pow(1 - t, 2);
       applyScrollProgress();
 
       if (t < 1) {

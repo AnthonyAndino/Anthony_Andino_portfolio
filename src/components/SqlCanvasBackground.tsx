@@ -311,10 +311,19 @@ export const SqlCanvasBackground: React.FC<SqlCanvasBackgroundProps> = ({ canvas
     container.addEventListener('mousemove', handleMouseMove, { passive: true });
     container.addEventListener('mouseleave', handleMouseLeave);
 
+    const ensureLoopRunning = () => {
+      if (!rafIdRef.current && isVisibleRef.current && !isReducedMotionRef.current) {
+        rafIdRef.current = requestAnimationFrame(renderFrame);
+      }
+    };
+
     // IntersectionObserver to pause rendering when section is not in view
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          ensureLoopRunning();
+        }
       },
       { threshold: 0.05 }
     );
@@ -326,6 +335,9 @@ export const SqlCanvasBackground: React.FC<SqlCanvasBackgroundProps> = ({ canvas
       } else {
         const rect = container.getBoundingClientRect();
         isVisibleRef.current = rect.top < window.innerHeight && rect.bottom > 0;
+        if (isVisibleRef.current) {
+          ensureLoopRunning();
+        }
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -453,9 +465,11 @@ export const SqlCanvasBackground: React.FC<SqlCanvasBackgroundProps> = ({ canvas
     // Render Loop (Max 30 FPS / ~33ms throttle)
     // ==========================================
     const renderFrame = (now: number) => {
+      if (!isVisibleRef.current || isReducedMotionRef.current) {
+        rafIdRef.current = 0;
+        return;
+      }
       rafIdRef.current = requestAnimationFrame(renderFrame);
-
-      if (!isVisibleRef.current || isReducedMotionRef.current) return;
 
       // Run simulation step at 10Hz
       if (now - lastSimTimeRef.current >= simInterval) {

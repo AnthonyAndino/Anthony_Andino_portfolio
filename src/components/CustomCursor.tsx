@@ -17,15 +17,14 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isInputHovered, setIsInputHovered] = useState<boolean>(false);
   const [isOverRed, setIsOverRed] = useState<boolean>(false);
-  const [isMouseDown, setIsMouseDown] = useState<boolean>(false);
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const [cursorText, setCursorText] = useState<string | null>(null);
   const [customStyle, setCustomStyle] = useState<{ color?: string; bg?: string } | null>(null);
 
   const cursorRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
+  const scaleRef = useRef<number>(1);
   const posRef = useRef({
-    currentX: -100,
-    currentY: -100,
     targetX: -100,
     targetY: -100,
   });
@@ -39,94 +38,131 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
     }
     setIsTouchDevice(false);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animationFrameId = 0;
+    let lastTarget: HTMLElement | null = null;
+    let lastStyleKey = '';
+    let visibleLocal = false;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      posRef.current.targetX = e.clientX;
-      posRef.current.targetY = e.clientY;
-      if (!isVisible) setIsVisible(true);
+    const renderLoop = () => {
+      animationFrameId = 0;
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${posRef.current.targetX}px, ${posRef.current.targetY}px, 0)`;
+      }
+    };
 
-      const target = e.target as HTMLElement | null;
-      if (target) {
-        // Detect text inputs
-        const isInputField = target.matches('input[type="text"], input[type="email"], textarea');
-        setIsInputHovered(isInputField);
+    const scheduleRender = () => {
+      if (!animationFrameId) {
+        animationFrameId = requestAnimationFrame(renderLoop);
+      }
+    };
 
-        // Detect all clickable items including modal elements
-        const clickable = target.closest(
-          'a, button, [role="button"], input[type="submit"], input[type="button"], select, .cursor-pointer, [data-clickable="true"]'
-        );
-        setIsHovered(!!clickable || isInputField);
+    const updateHoverForTarget = (target: HTMLElement | null) => {
+      if (target === lastTarget) return;
+      lastTarget = target;
 
-        // Detect if hovering over a vermillion/red element so cursor contrasts in white/cream!
-        const overRed = target.closest(
-          'button.bg-\\[\\#ff3e00\\], .bg-\\[\\#ff3e00\\], [data-cursor-contrast="true"], button[type="submit"]'
-        );
-        setIsOverRed(!!overRed);
-
-        // Detect custom cursor text & styling (e.g., project rows with VER)
-        const customTarget = target.closest('[data-cursor-text]') as HTMLElement | null;
-        const noneTarget = target.closest('[data-cursor-none="true"]') as HTMLElement | null;
-
-        // If noneTarget is closer to target than customTarget, suppress custom cursor text
-        let isSuppressed = false;
-        if (noneTarget) {
-          if (!customTarget) {
-            isSuppressed = true;
-          } else if (customTarget.contains(noneTarget)) {
-            isSuppressed = true;
-          }
+      if (!target) {
+        setIsInputHovered(false);
+        setIsHovered(false);
+        setIsOverRed(false);
+        setCursorText(null);
+        if (lastStyleKey !== '') {
+          lastStyleKey = '';
+          setCustomStyle(null);
         }
+        return;
+      }
 
-        if (customTarget && !isSuppressed) {
-          const txt = customTarget.getAttribute('data-cursor-text');
-          if (!txt || txt === 'none') {
-            setCursorText(null);
+      // Detect text inputs
+      const isInputField = target.matches('input[type="text"], input[type="email"], textarea');
+      setIsInputHovered(isInputField);
+
+      // Detect all clickable items including modal elements
+      const clickable = target.closest(
+        'a, button, [role="button"], input[type="submit"], input[type="button"], select, .cursor-pointer, [data-clickable="true"]'
+      );
+      setIsHovered(!!clickable || isInputField);
+
+      // Detect if hovering over a vermillion/red element so cursor contrasts in white/cream!
+      const overRed = target.closest(
+        'button.bg-\\[\\#ff3e00\\], .bg-\\[\\#ff3e00\\], [data-cursor-contrast="true"], button[type="submit"]'
+      );
+      setIsOverRed(!!overRed);
+
+      // Detect custom cursor text & styling (e.g., project rows with VER)
+      const customTarget = target.closest('[data-cursor-text]') as HTMLElement | null;
+      const noneTarget = target.closest('[data-cursor-none="true"]') as HTMLElement | null;
+
+      // If noneTarget is closer to target than customTarget, suppress custom cursor text
+      let isSuppressed = false;
+      if (noneTarget) {
+        if (!customTarget || customTarget.contains(noneTarget)) {
+          isSuppressed = true;
+        }
+      }
+
+      if (customTarget && !isSuppressed) {
+        const txt = customTarget.getAttribute('data-cursor-text');
+        if (!txt || txt === 'none') {
+          setCursorText(null);
+          if (lastStyleKey !== '') {
+            lastStyleKey = '';
             setCustomStyle(null);
-          } else {
-            const tColor = customTarget.getAttribute('data-cursor-color');
-            const bColor = customTarget.getAttribute('data-cursor-bg');
-            setCursorText(txt);
-            setCustomStyle(tColor || bColor ? { color: tColor || undefined, bg: bColor || undefined } : null);
           }
         } else {
-          setCursorText(null);
+          const tColor = customTarget.getAttribute('data-cursor-color') || '';
+          const bColor = customTarget.getAttribute('data-cursor-bg') || '';
+          const nextKey = `${tColor}|${bColor}`;
+          setCursorText(txt);
+          if (nextKey !== lastStyleKey) {
+            lastStyleKey = nextKey;
+            setCustomStyle(tColor || bColor ? { color: tColor || undefined, bg: bColor || undefined } : null);
+          }
+        }
+      } else {
+        setCursorText(null);
+        if (lastStyleKey !== '') {
+          lastStyleKey = '';
           setCustomStyle(null);
         }
       }
     };
 
-    const handleMouseDown = () => setIsMouseDown(true);
-    const handleMouseUp = () => setIsMouseDown(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
-
-    let animationFrameId: number;
-
-    const renderLoop = () => {
-      if (cursorRef.current) {
-        if (prefersReducedMotion) {
-          posRef.current.currentX = posRef.current.targetX;
-          posRef.current.currentY = posRef.current.targetY;
-        } else {
-          // Responsive follow factor (0.28 gives immediate tracking with silky deceleration)
-          posRef.current.currentX += (posRef.current.targetX - posRef.current.currentX) * 0.28;
-          posRef.current.currentY += (posRef.current.targetY - posRef.current.currentY) * 0.28;
-        }
-
-        cursorRef.current.style.transform = `translate3d(${posRef.current.currentX}px, ${posRef.current.currentY}px, 0)`;
+    const handleMouseMove = (e: MouseEvent) => {
+      posRef.current.targetX = e.clientX;
+      posRef.current.targetY = e.clientY;
+      if (!visibleLocal) {
+        visibleLocal = true;
+        setIsVisible(true);
       }
-
-      animationFrameId = requestAnimationFrame(renderLoop);
+      scheduleRender();
+      updateHoverForTarget(e.target as HTMLElement | null);
     };
 
-    animationFrameId = requestAnimationFrame(renderLoop);
+    const handleMouseDown = () => {
+      if (innerRef.current) {
+        innerRef.current.style.transform = `scale(${(scaleRef.current * 0.85).toFixed(3)})`;
+      }
+    };
+    const handleMouseUp = () => {
+      if (innerRef.current) {
+        innerRef.current.style.transform = `scale(${scaleRef.current.toFixed(3)})`;
+      }
+    };
+    const handleMouseLeave = () => {
+      visibleLocal = false;
+      lastTarget = null;
+      setIsVisible(false);
+    };
+    const handleMouseEnter = () => {
+      visibleLocal = true;
+      setIsVisible(true);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('mouseenter', handleMouseEnter);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
@@ -134,16 +170,17 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       window.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [isVisible]);
+  }, []);
 
   if (isTouchDevice) {
     return null;
   }
 
-  const currentSize = isHovered ? sizeHovered : sizeDefault;
-  const halfSize = currentSize / 2;
+  const baseScale = isHovered ? 1 : sizeDefault / sizeHovered;
+  scaleRef.current = baseScale;
+  const halfHovered = sizeHovered / 2;
 
   // Background and border colors with contrast inversion on red elements
   let bgColor = 'transparent';
@@ -186,20 +223,21 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       aria-hidden="true"
     >
       <div
-        className="flex items-center justify-center rounded-full font-mono font-bold tracking-widest text-[9px] transition-all duration-200 ease-out shadow-sm"
+        ref={innerRef}
+        className="flex items-center justify-center rounded-full font-mono font-bold tracking-widest text-[9px] transition-[transform,background-color,border-color] duration-150 ease-out will-change-transform"
         style={{
-          width: `${currentSize}px`,
-          height: `${currentSize}px`,
-          marginLeft: `-${halfSize}px`,
-          marginTop: `-${halfSize}px`,
+          width: `${sizeHovered}px`,
+          height: `${sizeHovered}px`,
+          marginLeft: `-${halfHovered}px`,
+          marginTop: `-${halfHovered}px`,
           backgroundColor: bgColor,
           border: `2px solid ${borderColor}`,
           color: textColor,
-          transform: isMouseDown ? 'scale(0.85)' : 'scale(1)',
+          transform: `scale(${baseScale.toFixed(3)})`,
           boxShadow: isHovered
             ? isOverRed
-              ? '0 4px 18px rgba(0, 0, 0, 0.4)'
-              : '0 4px 16px rgba(255, 62, 0, 0.4)'
+              ? '0 4px 18px rgba(0, 0, 0, 0.35)'
+              : '0 4px 16px rgba(255, 62, 0, 0.35)'
             : 'none',
         }}
       >

@@ -71,7 +71,7 @@ const DataCleaningText: React.FC<DataCleaningTextProps> = ({ targetText, isIniti
       }
     };
 
-    const delay = isInitial ? 200 : 80;
+    const delay = isInitial ? 0 : 80;
     const timer = setTimeout(() => {
       animationFrameId = requestAnimationFrame(tick);
     }, delay);
@@ -251,11 +251,20 @@ export const HomePage: React.FC<HomePageProps> = ({
     const cfg = HOME_HERO_DATA.parallax;
 
     const tick = () => {
+      rafId = 0;
       if (!isVisible) return;
 
-      // Smooth Lerp toward cursor target
-      currentX += (targetX - currentX) * cfg.lerpEase;
-      currentY += (targetY - currentY) * cfg.lerpEase;
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
+        currentX = targetX;
+        currentY = targetY;
+      } else {
+        // Smooth Lerp toward cursor target
+        currentX += dx * cfg.lerpEase;
+        currentY += dy * cfg.lerpEase;
+        rafId = requestAnimationFrame(tick);
+      }
 
       // Layer 0: Greeting (Very subtle parallax)
       if (greetingRef.current) {
@@ -305,22 +314,25 @@ export const HomePage: React.FC<HomePageProps> = ({
         const by = currentY * cfg.bottomColumns;
         bottomColumnsRef.current.style.transform = `translate3d(${bx.toFixed(2)}px, ${by.toFixed(2)}px, 0)`;
       }
-
-      rafId = requestAnimationFrame(tick);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (!isVisible) return;
+      const x = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+      const y = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
       targetX = Math.max(-1, Math.min(1, x));
       targetY = Math.max(-1, Math.min(1, y));
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
     const handleMouseLeave = () => {
       targetX = 0;
       targetY = 0;
+      if (isVisible && !rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
     // IntersectionObserver: Pause loops when Home is outside viewport

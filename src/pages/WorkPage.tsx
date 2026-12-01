@@ -155,17 +155,12 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenQuery, onScrollToSecti
 
     // Set initial frame then trigger transition on next animation frame
     setIsOpenAnimated(false);
-    setIsContentReady(false);
+    setIsContentReady(true);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         setIsOpenAnimated(true);
       });
     });
-
-    // Stagger content entry (bullets, stack, interactive ledger) to after the panel shell finishes opening (~180ms)
-    setTimeout(() => {
-      setIsContentReady(true);
-    }, 180);
   }, []);
 
   // Navigate to projects from Card 3
@@ -749,7 +744,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onOpenQuery, onScrollToSecti
         >
           <div
             ref={detailPanelRef}
-            className={`bg-[#18191e] border border-[#2e3038] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 flex flex-col justify-between space-y-5 transition-all duration-200 ease-out ${
+            className={`bg-[#18191e] border border-[#2e3038] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 flex flex-col justify-between space-y-5 transition-[transform,opacity] duration-150 ease-out ${
               isClosing
                 ? 'opacity-0 scale-95 translate-y-2'
                 : isOpenAnimated

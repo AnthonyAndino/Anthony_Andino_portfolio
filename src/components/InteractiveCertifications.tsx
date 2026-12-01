@@ -22,13 +22,29 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
   const isPointerDown = useRef<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const modalCloseBtnRef = useRef<HTMLButtonElement>(null);
+  const listContainerRef = useRef<HTMLDivElement>(null);
   const listItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const hasInteractedRef = useRef(false);
 
-  // Auto-scroll active cert into view in the list
+  // Auto-scroll ONLY the inner list container (never window) when activeIndex changes after mount
   useEffect(() => {
-    const el = listItemRefs.current[activeIndex];
-    if (el) {
-      el.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+    if (!hasInteractedRef.current) {
+      hasInteractedRef.current = true;
+      return;
+    }
+    const listEl = listContainerRef.current;
+    const itemEl = listItemRefs.current[activeIndex];
+    if (!listEl || !itemEl) return;
+
+    const itemTop = itemEl.offsetTop;
+    const itemBottom = itemTop + itemEl.offsetHeight;
+    const viewTop = listEl.scrollTop;
+    const viewBottom = viewTop + listEl.clientHeight;
+
+    if (itemTop < viewTop) {
+      listEl.scrollTo({ top: itemTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+    } else if (itemBottom > viewBottom) {
+      listEl.scrollTo({ top: itemBottom - listEl.clientHeight, behavior: reducedMotion ? 'auto' : 'smooth' });
     }
   }, [activeIndex, reducedMotion]);
 
@@ -154,7 +170,10 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
           </div>
 
           {/* Lista de certificaciones con formato idéntico a la referencia */}
-          <div className="flex-1 flex flex-col justify-start py-1 min-h-0 overflow-y-auto scrollbar-thin">
+          <div
+            ref={listContainerRef}
+            className="relative flex-1 flex flex-col justify-start py-1 min-h-0 overflow-y-auto scrollbar-thin"
+          >
             {certs.map((cert, index) => {
               const isActive = index === activeIndex;
               // Extraer año de cert.fecha (ej: "Julio 2026" -> "2026")

@@ -622,65 +622,65 @@ export const CORE_SKILLS = new Set<string>([
 export const QUICK_QUERIES: QuickQueryItem[] = [
   {
     id: "perfil",
-    label: "Perfil y Resumen",
+    label: "Profile & Summary",
     query: "SELECT * FROM perfil;",
-    description: "Formación, enfoque y propuesta de valor",
+    description: "Background, focus, and value proposition",
     iconName: "User",
     category: "core"
   },
   {
     id: "experiencia",
-    label: "Experiencia Profesional",
+    label: "Work Experience",
     query: "SELECT empresa, cargo, periodo, impacto FROM experiencia;",
-    description: "Casos de éxito: Porsalud y Cooperativa La Reyna",
+    description: "Case studies: Porsalud and Cooperativa La Reyna",
     iconName: "Briefcase",
     category: "core"
   },
   {
     id: "habilidades-sql",
-    label: "Habilidades Técnicas",
+    label: "Technical Skills",
     query: "SELECT categoria, habilidades, nivel FROM habilidades;",
-    description: "SQL, Python, Excel, Power BI, Bases de datos y programación",
+    description: "SQL, Python, Excel, Power BI, databases, and programming",
     iconName: "Cpu",
     category: "analysis"
   },
   {
     id: "proyectos",
-    label: "Proyectos Analíticos",
+    label: "Analytics Projects",
     query: "SELECT nombre, tipo, stack FROM proyectos;",
-    description: "Dashboards de RRHH y finanzas interactivas",
+    description: "Interactive HR, analytics, and finance dashboards",
     iconName: "BarChart3",
     category: "core"
   },
   {
     id: "certificaciones",
-    label: "Certificaciones",
+    label: "Certifications",
     query: "SELECT nombre, emisor, fecha, categoria FROM certificaciones;",
-    description: "IBM Data Science, Cisco, Linux Foundation",
+    description: "Google Data Analytics, IBM, Cisco, Linux Foundation",
     iconName: "Award",
     category: "analysis"
   },
   {
     id: "educacion",
-    label: "Formación Académica",
+    label: "Academic Background",
     query: "SELECT carrera, institucion, periodo FROM educacion;",
-    description: "Licenciatura en Informática Administrativa (UNAH)",
+    description: "Bachelor's Degree in Administrative Informatics (UNAH)",
     iconName: "GraduationCap",
     category: "core"
   },
   {
     id: "contacto",
-    label: "Vías de Contacto",
+    label: "Contact Channels",
     query: "SELECT medio, valor, accion FROM contacto;",
-    description: "LinkedIn, correo electrónico y web directa",
+    description: "LinkedIn, email, and direct portfolio links",
     iconName: "Send",
     category: "core"
   },
   {
     id: "show-tables",
-    label: "Estructura Relacional",
+    label: "Relational Schema",
     query: "SHOW TABLES;",
-    description: "Ver todas las tablas disponibles en el esquema",
+    description: "View all available tables in the schema",
     iconName: "Database",
     category: "meta"
   }
@@ -688,66 +688,66 @@ export const QUICK_QUERIES: QuickQueryItem[] = [
 
 export const TABLE_SCHEMAS: Record<string, { column: string; type: string; description: string }[]> = {
   perfil: [
-    { column: "id", type: "INT PRIMARY KEY", description: "Identificador único" },
-    { column: "nombre", type: "VARCHAR(100)", description: "Nombre completo" },
-    { column: "titulo", type: "VARCHAR(80)", description: "Rol profesional principal" },
-    { column: "grado", type: "VARCHAR(120)", description: "Título universitario" },
-    { column: "ubicacion", type: "VARCHAR(80)", description: "Ciudad y país de residencia" },
-    { column: "resumen", type: "TEXT", description: "Perfil profesional sintético" },
-    { column: "email", type: "VARCHAR(100)", description: "Correo electrónico" },
-    { column: "disponibilidad", type: "VARCHAR(50)", description: "Modalidad y tiempo de incorporación" }
+    { column: "id", type: "INT PRIMARY KEY", description: "Unique identifier" },
+    { column: "nombre", type: "VARCHAR(100)", description: "Full name" },
+    { column: "titulo", type: "VARCHAR(80)", description: "Primary professional role" },
+    { column: "grado", type: "VARCHAR(120)", description: "University degree" },
+    { column: "ubicacion", type: "VARCHAR(80)", description: "City and country of residence" },
+    { column: "resumen", type: "TEXT", description: "Executive professional summary" },
+    { column: "email", type: "VARCHAR(100)", description: "Email address" },
+    { column: "disponibilidad", type: "VARCHAR(50)", description: "Work mode and availability" }
   ],
   experiencia: [
-    { column: "id", type: "INT PRIMARY KEY", description: "Identificador de experiencia" },
-    { column: "empresa", type: "VARCHAR(100)", description: "Nombre de la organización" },
-    { column: "cargo", type: "VARCHAR(100)", description: "Puesto desempeñado" },
-    { column: "periodo", type: "VARCHAR(60)", description: "Duración en la institución" },
-    { column: "puntos_clave", type: "JSON_ARRAY", description: "Logros y tareas técnicas destacadas" },
-    { column: "tecnologias", type: "JSON_ARRAY", description: "Stack de herramientas utilizadas" },
-    { column: "impacto", type: "TEXT", description: "Resultado medible alcanzado" }
+    { column: "id", type: "INT PRIMARY KEY", description: "Experience record ID" },
+    { column: "empresa", type: "VARCHAR(100)", description: "Organization name" },
+    { column: "cargo", type: "VARCHAR(100)", description: "Role held" },
+    { column: "periodo", type: "VARCHAR(60)", description: "Duration at the organization" },
+    { column: "puntos_clave", type: "JSON_ARRAY", description: "Key achievements and technical tasks" },
+    { column: "tecnologias", type: "JSON_ARRAY", description: "Tools and technologies used" },
+    { column: "impacto", type: "TEXT", description: "Measurable impact achieved" }
   ],
   habilidades: [
-    { column: "id", type: "INT PRIMARY KEY", description: "ID de categoría" },
-    { column: "categoria", type: "VARCHAR(80)", description: "Área de competencia" },
-    { column: "habilidades", type: "JSON_ARRAY", description: "Lista de tecnologías/habilidades" },
-    { column: "destacadas", type: "JSON_ARRAY", description: "Top 3 habilidades clave de la categoría" },
-    { column: "nivel", type: "ENUM", description: "Avanzado | Intermedio | Fundacional" },
-    { column: "tipo", type: "VARCHAR(20)", description: "Clasificación interna de color y badge" }
+    { column: "id", type: "INT PRIMARY KEY", description: "Category ID" },
+    { column: "categoria", type: "VARCHAR(80)", description: "Skill area" },
+    { column: "habilidades", type: "JSON_ARRAY", description: "List of technologies/skills" },
+    { column: "destacadas", type: "JSON_ARRAY", description: "Top 3 core skills in the category" },
+    { column: "nivel", type: "ENUM", description: "Advanced | Intermediate | Foundational" },
+    { column: "tipo", type: "VARCHAR(20)", description: "Internal color and badge classification" }
   ],
   proyectos: [
-    { column: "id", type: "INT PRIMARY KEY", description: "ID del proyecto" },
-    { column: "nombre", type: "VARCHAR(100)", description: "Título del proyecto analítico" },
-    { column: "tipo", type: "VARCHAR(80)", description: "Categoría de producto" },
-    { column: "categoria", type: "VARCHAR(80)", description: "Categoría corta del proyecto" },
-    { column: "descripcion", type: "TEXT", description: "Problema resuelto y alcance" },
-    { column: "metricas_o_caracteristicas", type: "JSON_ARRAY", description: "Indicadores y capacidades" },
-    { column: "stack", type: "JSON_ARRAY", description: "Tecnologías y lenguajes" },
-    { column: "stack_resumen", type: "VARCHAR(120)", description: "Resumen sintético del stack" }
+    { column: "id", type: "INT PRIMARY KEY", description: "Project ID" },
+    { column: "nombre", type: "VARCHAR(100)", description: "Analytics project title" },
+    { column: "tipo", type: "VARCHAR(80)", description: "Product category" },
+    { column: "categoria", type: "VARCHAR(80)", description: "Short project category" },
+    { column: "descripcion", type: "TEXT", description: "Problem solved and scope" },
+    { column: "metricas_o_caracteristicas", type: "JSON_ARRAY", description: "Metrics and key capabilities" },
+    { column: "stack", type: "JSON_ARRAY", description: "Technologies and languages" },
+    { column: "stack_resumen", type: "VARCHAR(120)", description: "Concise stack summary" }
   ],
   certificaciones: [
-    { column: "id", type: "INT PRIMARY KEY", description: "ID de certificación" },
-    { column: "nombre", type: "VARCHAR(120)", description: "Título de la certificación" },
-    { column: "titulo", type: "VARCHAR(120)", description: "Alias del título de la certificación" },
-    { column: "emisor", type: "VARCHAR(100)", description: "Entidad emisora internacional" },
-    { column: "entidad", type: "VARCHAR(100)", description: "Alias de la entidad emisora" },
-    { column: "fecha", type: "VARCHAR(40)", description: "Fecha de expedición" },
-    { column: "categoria", type: "VARCHAR(50)", description: "Dominio temático" },
-    { column: "imagen", type: "VARCHAR(255) NULL", description: "Ruta de imagen o badge del certificado" },
-    { column: "urlVerificacion", type: "VARCHAR(255) NULL", description: "Enlace web de verificación oficial" }
+    { column: "id", type: "INT PRIMARY KEY", description: "Certification ID" },
+    { column: "nombre", type: "VARCHAR(120)", description: "Certification title" },
+    { column: "titulo", type: "VARCHAR(120)", description: "Certification title alias" },
+    { column: "emisor", type: "VARCHAR(100)", description: "Issuing organization" },
+    { column: "entidad", type: "VARCHAR(100)", description: "Issuing organization alias" },
+    { column: "fecha", type: "VARCHAR(40)", description: "Issue date" },
+    { column: "categoria", type: "VARCHAR(50)", description: "Subject domain" },
+    { column: "imagen", type: "VARCHAR(255) NULL", description: "Certificate image or badge path" },
+    { column: "urlVerificacion", type: "VARCHAR(255) NULL", description: "Official verification URL" }
   ],
   educacion: [
-    { column: "id", type: "INT PRIMARY KEY", description: "ID de registro educativo" },
-    { column: "carrera", type: "VARCHAR(120)", description: "Programa cursado" },
-    { column: "titulo", type: "VARCHAR(120)", description: "Título universitario obtenido" },
-    { column: "institucion", type: "VARCHAR(120)", description: "Universidad" },
-    { column: "periodo", type: "VARCHAR(50)", description: "Años de estudio" },
-    { column: "estado", type: "VARCHAR(40)", description: "Condición académica" }
+    { column: "id", type: "INT PRIMARY KEY", description: "Education record ID" },
+    { column: "carrera", type: "VARCHAR(120)", description: "Degree program" },
+    { column: "titulo", type: "VARCHAR(120)", description: "Awarded university degree" },
+    { column: "institucion", type: "VARCHAR(120)", description: "University" },
+    { column: "periodo", type: "VARCHAR(50)", description: "Years of study" },
+    { column: "estado", type: "VARCHAR(40)", description: "Academic status" }
   ],
   contacto: [
-    { column: "id", type: "INT PRIMARY KEY", description: "ID de medio" },
-    { column: "medio", type: "VARCHAR(50)", description: "Canal de contacto" },
-    { column: "valor", type: "VARCHAR(120)", description: "Dirección o enlace" },
-    { column: "accion", type: "VARCHAR(60)", description: "Texto descriptivo de acción" }
+    { column: "id", type: "INT PRIMARY KEY", description: "Channel ID" },
+    { column: "medio", type: "VARCHAR(50)", description: "Contact channel" },
+    { column: "valor", type: "VARCHAR(120)", description: "Address or link" },
+    { column: "accion", type: "VARCHAR(60)", description: "Action label text" }
   ]
 };
 

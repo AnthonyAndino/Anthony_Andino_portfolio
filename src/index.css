@@ -61,6 +61,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 0px;
 }
 
 @layer base {

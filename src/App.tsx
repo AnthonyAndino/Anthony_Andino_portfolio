@@ -71,7 +71,7 @@ const LazySection: React.FC<LazySectionProps> = ({ id, forced = false, fallback,
           }
         }
       },
-      { rootMargin: '80% 0px 80% 0px', threshold: 0 }
+      { rootMargin: '250% 0px 250% 0px', threshold: 0 }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -98,6 +98,35 @@ export const App: React.FC = () => {
   const [activeQuery, setActiveQuery] = useState<string>('SELECT * FROM perfil;');
   const [forcedSections, setForcedSections] = useState<Record<string, boolean>>({});
   const [showIntro, setShowIntro] = useState<boolean>(true);
+
+  // Preload & quietly mount offscreen sections after intro finishes so scrolling never stalls or overshoots Skills
+  useEffect(() => {
+    if (showIntro) return;
+    const order = [
+      'work-section',
+      'projects-section',
+      'skills-section',
+      'about-section',
+      'sql-section',
+      'contact-section',
+    ];
+    let idx = 0;
+    let timer = 0;
+    let cancelled = false;
+
+    const mountNext = () => {
+      if (cancelled || idx >= order.length) return;
+      const id = order[idx++];
+      setForcedSections((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+      timer = window.setTimeout(mountNext, 180);
+    };
+
+    timer = window.setTimeout(mountNext, 600);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [showIntro]);
 
   // Preload offscreen section chunks when within 1 viewport or on first user interaction
   useEffect(() => {
@@ -136,8 +165,7 @@ export const App: React.FC = () => {
     }
 
     const onFirstInteraction = () => {
-      triggerPreload('work-section');
-      triggerPreload('projects-section');
+      Object.keys(preloaders).forEach(triggerPreload);
       window.removeEventListener('scroll', onFirstInteraction);
       window.removeEventListener('pointerdown', onFirstInteraction);
       window.removeEventListener('keydown', onFirstInteraction);

@@ -86,17 +86,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenQuery }) => {
     }
 
     setIsOpenAnimated(false);
-    setIsContentReady(false);
+    setIsContentReady(true);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         setIsOpenAnimated(true);
       });
     });
-
-    // Stagger heavy content after modal container scales into view
-    setTimeout(() => {
-      setIsContentReady(true);
-    }, 180);
   }, []);
 
   // Thumbnail selection with smooth fade
@@ -302,7 +297,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenQuery }) => {
                 data-cursor-text={tx('VER', 'VIEW')}
                 data-cursor-bg={proj.accent}
                 data-cursor-color={contrast}
-                className="project-row group flex-1 flex items-center px-2 sm:px-4 lg:px-6 transition-all duration-300 border-b border-[#ded9ce] last:border-b-0 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#ff3e00] rounded-lg"
+                className="project-row group flex-1 flex items-center px-2 sm:px-4 lg:px-6 transition-opacity duration-200 border-b border-[#ded9ce] last:border-b-0 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#ff3e00] rounded-lg"
                 style={
                   {
                     '--accent': proj.accent,
@@ -378,7 +373,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onOpenQuery }) => {
         >
           <div
             ref={detailPanelRef}
-            className={`bg-[#18191e] border border-[#2e3038] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-6xl max-h-[88vh] flex flex-col p-4 sm:p-6 lg:p-7 transition-all duration-200 ease-out ${
+            className={`bg-[#18191e] border border-[#2e3038] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-6xl max-h-[88vh] flex flex-col p-4 sm:p-6 lg:p-7 transition-[transform,opacity] duration-150 ease-out ${
               isClosing
                 ? 'opacity-0 scale-95 translate-y-2'
                 : isOpenAnimated
