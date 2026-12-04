@@ -132,6 +132,10 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
     pointerStartY.current = null;
   };
 
+  // Helper: verification platform label (Coursera vs Credly)
+  const getVerifyPlatform = (url?: string) =>
+    url && url.includes('coursera.org') ? 'Coursera' : 'Credly';
+
   // Helper: compute circular offset (0 = activa, 1 = 1ª detrás, etc.)
   const getCircularOffset = (index: number): number => {
     return ((index - activeIndex) % total + total) % total;
@@ -412,18 +416,18 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
                     )}
                   </div>
 
-                  {/* Botón Verificar en Credly en la parte DERECHA */}
+                  {/* Botón Verificar en la plataforma correspondiente (Credly / Coursera) */}
                   {cert.urlVerificacion && (
                     <div className="pt-1.5 flex items-center justify-end">
                       <a
                         href={cert.urlVerificacion}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Verificar credencial de ${cert.nombre} en Credly (se abre en una pestaña nueva)`}
+                        aria-label={`Verificar credencial de ${cert.nombre} en ${getVerifyPlatform(cert.urlVerificacion)} (se abre en una pestaña nueva)`}
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff3e00] hover:bg-[#e03700] text-white font-mono text-[10.5px] font-semibold transition-colors shadow-xs group outline-none focus-visible:ring-1 focus-visible:ring-white"
                       >
-                        <span>Verificar en Credly</span>
+                        <span>Verificar en {getVerifyPlatform(cert.urlVerificacion)}</span>
                         <svg
                           className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           viewBox="0 0 12 12"
@@ -577,10 +581,10 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
                     href={cert.urlVerificacion}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Verificar credencial de ${cert.nombre} en Credly (se abre en una pestaña nueva)`}
+                    aria-label={`Verificar credencial de ${cert.nombre} en ${getVerifyPlatform(cert.urlVerificacion)} (se abre en una pestaña nueva)`}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff3e00] text-white font-mono text-[10px] font-semibold"
                   >
-                    <span>Verificar en Credly</span>
+                    <span>Verificar en {getVerifyPlatform(cert.urlVerificacion)}</span>
                     <svg
                       className="w-2.5 h-2.5"
                       viewBox="0 0 12 12"
@@ -667,10 +671,10 @@ export const InteractiveCertifications: React.FC<InteractiveCertificationsProps>
                   href={expandedCert.urlVerificacion}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Verificar credencial de ${expandedCert.nombre} en Credly (se abre en una pestaña nueva)`}
+                  aria-label={`Verificar credencial de ${expandedCert.nombre} en ${getVerifyPlatform(expandedCert.urlVerificacion)} (se abre en una pestaña nueva)`}
                   className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#ff3e00] hover:bg-[#e03700] text-white font-semibold transition-colors"
                 >
-                  <span>Verificar en Credly</span>
+                  <span>Verificar en {getVerifyPlatform(expandedCert.urlVerificacion)}</span>
                   <svg
                     className="w-3.5 h-3.5"
                     viewBox="0 0 12 12"

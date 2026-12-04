@@ -100,6 +100,32 @@ export const PORTFOLIO_DB: DatabaseTables = {
 
   certificaciones: [
     {
+      id: 9,
+      nombre: "Preparing Data for Analysis with Microsoft Excel",
+      titulo: "Preparing Data for Analysis with Microsoft Excel",
+      emisor: "Microsoft",
+      entidad: "Microsoft",
+      fecha: "Diciembre 2026",
+      categoria: "Data Analytics",
+      icono: "01",
+      imagen: "/certifications/preparing data for analysis with excel.png",
+      urlVerificacion: "https://coursera.org/verify/Y8C01LWJL4HK",
+      descripcion: "Certificación de Microsoft en Coursera sobre preparación, limpieza y estructuración de datos para análisis con Excel."
+    },
+    {
+      id: 8,
+      nombre: "Databases and SQL for Data Science with Python",
+      titulo: "Databases and SQL for Data Science with Python",
+      emisor: "IBM",
+      entidad: "IBM",
+      fecha: "Diciembre 2026",
+      categoria: "Data Science",
+      icono: "02",
+      imagen: "/certifications/database and sql.png",
+      urlVerificacion: "https://coursera.org/verify/U8D5XU8DJV67",
+      descripcion: "Certificación de IBM en Coursera en bases de datos relacionales, consultas SQL avanzadas e integración con Python."
+    },
+    {
       id: 7,
       nombre: "Google Data Analytics",
       titulo: "Google Data Analytics Professional Certificate",
@@ -107,7 +133,7 @@ export const PORTFOLIO_DB: DatabaseTables = {
       entidad: "Google (Coursera)",
       fecha: "Noviembre 2026",
       categoria: "Data Analytics",
-      icono: "01",
+      icono: "03",
       imagen: "/certifications/google data analyst.png",
       urlVerificacion: "https://www.credly.com/badges/4c55cd8a-a02c-4b97-875e-2155ae8eabd5/public_url",
       descripcion: "Certificado profesional de 9 cursos en preparación, limpieza, análisis y visualización de datos con hojas de cálculo, SQL, Tableau y Python."
@@ -120,7 +146,7 @@ export const PORTFOLIO_DB: DatabaseTables = {
       entidad: "Cisco Networking Academy",
       fecha: "Noviembre 2026",
       categoria: "Ciberseguridad",
-      icono: "02",
+      icono: "04",
       imagen: "/certifications/endpoint_security.webp",
       urlVerificacion: "https://www.credly.com/badges/40e310cb-38f4-4100-adc8-8fb83fdde7f3/public_url",
       descripcion: "Curso de Cisco Networking Academy sobre seguridad de endpoints."
@@ -133,7 +159,7 @@ export const PORTFOLIO_DB: DatabaseTables = {
       entidad: "Cisco Networking Academy",
       fecha: "Octubre 2026",
       categoria: "Networking",
-      icono: "03",
+      icono: "05",
       imagen: "/certifications/networking_devices.webp",
       urlVerificacion: "https://www.credly.com/badges/3dcad799-1d4c-44e6-a156-b3cc142ddb58/public_url",
       descripcion: "Configuración inicial y securización de switches y routers Cisco, interfaces y contraseñas de consola."
@@ -146,7 +172,7 @@ export const PORTFOLIO_DB: DatabaseTables = {
       entidad: "Cisco Networking Academy",
       fecha: "Octubre 2026",
       categoria: "Networking",
-      icono: "04",
+      icono: "06",
       imagen: "/certifications/networkingbasics.webp",
       urlVerificacion: "https://www.credly.com/badges/5d11ec98-cc28-4a71-bb32-2e14f854cc8e/public_url",
       descripcion: "Modelos OSI y TCP/IP, protocolos de comunicación, direccionamiento IPv4/IPv6 y conmutación básica."
@@ -159,7 +185,7 @@ export const PORTFOLIO_DB: DatabaseTables = {
       entidad: "The Linux Foundation",
       fecha: "Septiembre 2026",
       categoria: "Cloud & Linux",
-      icono: "05",
+      icono: "07",
       imagen: "/certifications/introductiontolinux.webp",
       urlVerificacion: "https://www.credly.com/badges/fa3030b1-b12e-42fc-9682-d959e73d85b1/public_url",
       descripcion: "Administración básica en entornos Linux, comandos CLI, arquitectura del sistema de archivos y procesos."
@@ -172,7 +198,7 @@ export const PORTFOLIO_DB: DatabaseTables = {
       entidad: "Cisco Networking Academy",
       fecha: "Septiembre 2026",
       categoria: "Ciberseguridad",
-      icono: "06",
+      icono: "08",
       imagen: "/certifications/Introduction_to_Cybersecurity_certificate_Anthony_Andino.webp",
       urlVerificacion: "https://www.credly.com/badges/7bb0e1d0-f656-4cbc-ba9d-e5ec00ec975c/public_url",
       descripcion: "Fundamentos de ciberseguridad, defensa de infraestructura crítica, confidencialidad e integridad de datos."
@@ -185,7 +211,7 @@ export const PORTFOLIO_DB: DatabaseTables = {
       entidad: "CognitiveClass.ai (IBM)",
       fecha: "Julio 2026",
       categoria: "Data Science",
-      icono: "07",
+      icono: "09",
       imagen: "/certifications/datascience.webp",
       urlVerificacion: "https://www.credly.com/badges/c71df3f7-af01-4c32-84de-ee0cc1f70886/public_url",
       descripcion: "Acreditación en sintaxis de Python, estructuras de datos, manipulación de archivos y librerías analíticas."

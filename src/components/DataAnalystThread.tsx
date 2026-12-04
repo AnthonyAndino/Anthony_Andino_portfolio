@@ -711,8 +711,8 @@ export const DataAnalystThread: React.FC<{ activeSection: SectionId; introDone?:
       setCanBuild(true);
       return;
     }
-    // Wait until the 2.1s intro signature stroke finishes before assembling the thread in the background
-    const timer = window.setTimeout(() => setCanBuild(true), 2250);
+    // Wait until both the 2.1s signature and 0.7s trendline finish before assembling the thread in the background
+    const timer = window.setTimeout(() => setCanBuild(true), 2850);
     return () => window.clearTimeout(timer);
   }, [introDone]);
 

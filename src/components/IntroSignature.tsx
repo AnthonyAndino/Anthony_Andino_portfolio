@@ -6,7 +6,7 @@ interface IntroSignatureProps {
 }
 
 export const SIGNATURE_PATH =
-  'M 162 110 C 188 76, 222 36, 250 16 C 234 50, 206 88, 188 112 C 180 102, 198 86, 214 86 C 224 86, 224 102, 232 100 C 242 96, 246 84, 252 86 C 256 88, 252 100, 258 100 C 268 94, 282 62, 292 44 C 284 66, 272 90, 270 100 C 278 88, 290 82, 296 88 C 300 94, 298 100, 306 98 C 314 96, 318 84, 326 86 C 332 88, 324 100, 332 98 C 340 96, 344 84, 350 86 C 356 88, 352 98, 360 96 C 368 94, 374 82, 378 82 C 382 82, 372 114, 352 128 C 336 138, 322 134, 328 120 C 334 108, 364 104, 396 102 C 424 100, 426 62, 374 52 C 300 38, 148 40, 68 58 C 38 65, 42 78, 86 80 C 180 84, 345 86, 500 86';
+  'M 162 110 C 188 76, 222 36, 250 16 C 234 50, 206 88, 188 112 C 180 102, 198 86, 214 86 C 224 86, 224 102, 232 100 C 242 96, 246 84, 252 86 C 256 88, 252 100, 258 100 C 268 94, 282 62, 292 44 C 284 66, 272 90, 270 100 C 278 88, 290 82, 296 88 C 300 94, 298 100, 306 98 C 314 96, 318 84, 326 86 C 332 88, 324 100, 332 98 C 340 96, 344 84, 350 86 C 356 88, 352 98, 360 96 C 368 94, 374 82, 378 82 C 382 82, 372 114, 352 128 C 336 138, 322 134, 328 120 C 334 108, 364 104, 396 102 C 424 100, 426 62, 374 52 C 300 38, 148 40, 68 58 C 38 65, 42 78, 86 80 C 180 84, 340 87, 468 84 C 482 83, 492 83, 500 82';
 
 /**
  * Intro animation showing stylized handwritten signature "Anthony"
@@ -106,22 +106,23 @@ export const IntroSignature: React.FC<IntroSignatureProps> = ({ onComplete }) =>
               className="signature-stroke"
             />
 
-            {/* Trazo final que se convierte en línea de tendencia ascendente con nodos de datos */}
+            {/* Trazo final que se convierte en línea de tendencia ascendente curva con nodos de datos */}
             <path
-              d="M 500 86 C 530 82, 560 55, 590 30 L 630 15"
+              d="M 500 82 C 534 78, 558 50, 588 32 C 604 22, 618 17, 630 15"
               stroke="#ff3e00"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeDasharray="180"
               strokeDashoffset={signatureDrawn ? 0 : 180}
-              className="transition-all duration-700 ease-out"
+              style={{ willChange: 'stroke-dashoffset' }}
+              className="transition-[stroke-dashoffset] duration-700 ease-out"
             />
 
             {/* Puntos de datos en la línea de tendencia final */}
             {signatureDrawn && (
               <g className="animate-fade-in">
                 {/* Data point 1 */}
-                <circle cx="560" cy="60" r="3.5" fill="#f4f1ea" stroke="#ff3e00" strokeWidth="2" />
+                <circle cx="556" cy="54" r="3.5" fill="#f4f1ea" stroke="#ff3e00" strokeWidth="2" />
                 {/* Final apex milestone node */}
                 <circle cx="630" cy="15" r="7" fill="#0c0d0f" stroke="#ff3e00" strokeWidth="2" />
                 <circle cx="630" cy="15" r="3" fill="#ff3e00" />
